@@ -181,6 +181,12 @@ export default function GeneratePage() {
   return (
     <div>
       <PageHeader title="Generate QR Code" info="Search for a product, then generate and print its QR code." />
+      <p className="-mt-2 mb-5 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="note">
+        <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+        <span>
+          <strong>Test data only.</strong> The products and codes shown here are sample data for this demo and must not be used on real labels.
+        </span>
+      </p>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Left: search and item details */}

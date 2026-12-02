@@ -91,7 +91,7 @@ function SidebarContent() {
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img src="/brand/mane-kancor-white.png" alt="Mane Kancor" className="h-7 w-auto shrink-0" />
           <span className="min-w-0 border-l border-white/30 pl-2.5">
-            <span className="block whitespace-nowrap text-sm font-semibold leading-tight text-white">QR Generator</span>
+            <span className="block whitespace-nowrap text-sm font-semibold leading-tight text-white">Kancor Trace</span>
             <span className="mt-0.5 block whitespace-nowrap text-[11px] leading-tight text-white/75">Signed in as {role?.name}</span>
           </span>
         </Link>
@@ -128,7 +128,7 @@ function SidebarContent() {
   );
 }
 
-/** Header across the content area, aligned with the sidebar's "QR Generator" row. */
+/** Header across the content area, aligned with the sidebar's "Kancor Trace" row. */
 function PageTopBar() {
   const { user, logout } = useAuth();
 
@@ -167,7 +167,7 @@ export function Layout() {
           <Menu className="h-5 w-5" />
         </button>
         <img src="/brand/mane-kancor-white.png" alt="" className="h-6 w-auto" />
-        <span className="truncate text-sm font-semibold">QR Generator</span>
+        <span className="truncate text-sm font-semibold">Kancor Trace</span>
       </header>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
