@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-lg {
+    @apply min-h-[52px] px-6 text-base;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400
+      focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 disabled:bg-slate-100;
+  }
+  .input-lg {
+    @apply min-h-[52px] text-base;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .table {
+    @apply min-w-full divide-y divide-slate-200 text-sm;
+  }
+  .table th {
+    @apply whitespace-nowrap bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .table td {
+    @apply px-3 py-2.5 align-middle text-slate-700;
+  }
+  .table tbody tr {
+    @apply border-t border-slate-100;
+  }
+  /* Brand gradient: deep forest green to lime */
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, #0a2a14 0%, #175024 35%, #2f7d2c 70%, #8dc63f 100%);
+  }
+}
+
+/* Printing: only the print root is shown; the app itself is hidden.
+   Zero page margins also stop the browser printing its date/URL header and footer. */
+.print-root {
+  display: none;
+}
+@page {
+  margin: 0;
+}
+@media print {
+  /* Label rolls: each QR fills its page, whatever paper size the printer reports. */
+  .print-roll .qr-label {
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+  .print-roll .qr-box {
+    width: 88vmin !important;
+    height: 88vmin !important;
+  }
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  #root,
+  .no-print {
+    display: none !important;
+  }
+  .print-root {
+    display: block;
+  }
+  .print-roll .qr-label {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-roll .qr-label:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .print-a4 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3mm;
+    align-content: flex-start;
+  }
+  .print-a4 .qr-label {
+    break-inside: avoid;
+    outline: 0.2mm dashed #bbb;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
